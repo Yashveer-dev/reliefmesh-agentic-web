@@ -1,0 +1,10 @@
+node_modules/
+*.log
+.DS_Store
+.env
+*.mp4
+demo-stage/frames/
+demo-stage/*.wav
+demo-stage/*.mp3
+video-build/
+dist/

@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "relief_mesh",
+  "front_man": "TriageIntakeAgent",
+  "available": false,
+  "reason": "Static browser-executed Open Agentic Web bundle; all multi-agent execution runs directly in the visitor's browser."
+}

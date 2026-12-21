@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ReliefMesh — Open Agentic Disaster &amp; Clinical Supply Coordination Web</title>
+    <meta
+      name="description"
+      content="Browser-executed multi-agent disaster and clinical supply coordination network built on the Worldwide Agentic Web MVP Profile 0.3 specification."
+    />
+    <link rel="agent-manifest" href="./agent-manifest.json" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true">+</div>
+          <div>
+            <div class="brand-title-row">
+              <h1 class="brand-name">ReliefMesh</h1>
+              <span class="spec-pill">Open Agentic Web · MVP Profile 0.3</span>
+            </div>
+            <p class="brand-sub">Browser-executed multi-agent clinical &amp; disaster supply coordination network</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="router-indicator" id="router-status-pill" title="Active browser inference router">
+            <span class="status-square" id="router-status-dot"></span>
+            <span id="router-status-label">Zero-Key Browser Engine</span>
+          </div>
+          <a class="btn btn-ghost" href="./agent-network.json" target="_blank" rel="noopener">
+            /agent-network.json
+          </a>
+          <button type="button" class="btn btn-secondary" id="open-llm-modal-btn">
+            Configure LLM / BYOK
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="subnav" aria-label="ReliefMesh workspaces">
+      <div class="container subnav-inner">
+        <div class="nav-tabs" role="tablist">
+          <button
+            type="button"
+            class="nav-tab"
+            role="tab"
+            id="tab-btn-operations"
+            aria-selected="true"
+            aria-controls="panel-operations"
+            data-panel="operations"
+          >
+            Live Dispatch &amp; 4-Agent Console
+          </button>
+          <button
+            type="button"
+            class="nav-tab"
+            role="tab"
+            id="tab-btn-inspector"
+            aria-selected="false"
+            aria-controls="panel-inspector"
+            data-panel="inspector"
+          >
+            &lt;agentic-node-inspector&gt; &amp; JSON Spec
+          </button>
+          <button
+            type="button"
+            class="nav-tab"
+            role="tab"
+            id="tab-btn-federation"
+            aria-selected="false"
+            aria-controls="panel-federation"
+            data-panel="federation"
+          >
+            Cross-Site Peer Simulator &amp; Caller
+          </button>
+        </div>
+
+        <div class="telemetry-strip" id="kpi-strip">
+          <span>Depot: <strong>RM-CENTRAL-01</strong></span>
+          <span>Agents: <strong>4 Active</strong></span>
+          <span>Open Corridors: <strong id="kpi-open-corridors">2 / 3</strong></span>
+          <span>Convoys Active: <strong id="kpi-active-convoys">1</strong></span>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container main-shell">
+      <!-- PANEL 1: LIVE OPERATIONS & MULTI-AGENT WORKBENCH -->
+      <section id="panel-operations" class="workspace-panel" role="tabpanel" aria-labelledby="tab-btn-operations">
+        <div class="hero-banner">
+          <div class="hero-copy">
+            <h2>Coordinate emergency medical stock across open agentic websites.</h2>
+            <p>
+              Four declarative Neuro SAN agents execute directly in your browser—triaging clinical requests, holding live depot lots, verifying flood-safe cold-chain routes, and federating with partner hospital networks without server lock-in.
+            </p>
+          </div>
+          <div class="hero-meta-box">
+            <div class="meta-line">
+              <span>Published Manifest</span>
+              <code>/agent-manifest.json</code>
+            </div>
+            <div class="meta-line">
+              <span>Network Graph</span>
+              <code>/.well-known/agent-network.json</code>
+            </div>
+            <div class="meta-line">
+              <span>Browser Runtime</span>
+              <code>/runtime.js (ES Module)</code>
+            </div>
+          </div>
+        </div>
+
+        <div class="workbench-grid">
+          <!-- LEFT COLUMN: LIVE DOM DEPOT, CORRIDORS, QUEUE -->
+          <div class="dom-column">
+            <article class="panel-card">
+              <div class="card-head">
+                <div>
+                  <h3>Regional Clinical Depot Stock (Live DOM State)</h3>
+                  <p class="card-caption">Mutated in real time by <code>InventoryMatcherAgent</code> via <code>website_reserve_stock_hold</code> or manual controls.</p>
+                </div>
+                <button type="button" class="btn btn-small btn-ghost" id="reset-state-btn">Reset State</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" id="inventory-table">
+                  <thead>
+                    <tr>
+                      <th>SKU &amp; Clinical Item</th>
+                      <th>Storage &amp; Lot</th>
+                      <th>Avail</th>
+                      <th>Held</th>
+                      <th>Manual</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inventory-tbody"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel-card">
+              <div class="card-head">
+                <div>
+                  <h3>Humanitarian Corridors &amp; Cold-Chain Telemetry</h3>
+                  <p class="card-caption">Verified by <code>RouteVerifierAgent</code> via <code>website_verify_corridor_route</code> (90-min biologics thermal window).</p>
+                </div>
+              </div>
+              <div class="corridor-map-box" id="corridor-svg-container"></div>
+              <div class="corridor-cards" id="corridor-list"></div>
+            </article>
+
+            <article class="panel-card">
+              <div class="card-head">
+                <div>
+                  <h3>Field Triage Queue, Staged Plans &amp; Dispatched Convoys</h3>
+                  <p class="card-caption">Irreversible convoy releases require runtime-owned human confirmation dialog.</p>
+                </div>
+                <button type="button" class="btn btn-small btn-secondary" id="toggle-new-req-btn">+ Log Field Request</button>
+              </div>
+
+              <form id="manual-request-form" class="inline-form" hidden>
+                <div class="form-row">
+                  <label>
+                    <span>Facility / Shelter</span>
+                    <input type="text" id="req-facility-input" placeholder="e.g., Harbor Pediatric Tent" required />
+                  </label>
+                  <label>
+                    <span>Priority</span>
+                    <select id="req-priority-select">
+                      <option value="P1_CRITICAL">P1 Critical Trauma</option>
+                      <option value="P1_COLD_CHAIN">P1 Cold-Chain Biologics</option>
+                      <option value="P2_URGENT">P2 Urgent Supply</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="form-row">
+                  <label class="grow">
+                    <span>Requested Clinical Supplies</span>
+                    <input type="text" id="req-summary-input" placeholder="e.g., 10 units O-Negative RBC + 6 Solar Water Filters" required />
+                  </label>
+                  <button type="submit" class="btn btn-primary">Add to Queue</button>
+                </div>
+              </form>
+
+              <div class="ledger-split">
+                <div>
+                  <h4 class="subhead">Incoming Field Requests</h4>
+                  <ul class="compact-list" id="requests-list"></ul>
+                </div>
+                <div>
+                  <h4 class="subhead">Staged Plans &amp; Active Convoys</h4>
+                  <ul class="compact-list" id="convoys-list"></ul>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- RIGHT COLUMN: IN-BROWSER MULTI-AGENT CONSOLE & TRACE -->
+          <div class="agent-column">
+            <article class="panel-card agent-console-card">
+              <div class="card-head">
+                <div>
+                  <h3>ReliefMesh In-Browser Agent Network</h3>
+                  <p class="card-caption">
+                    Front agent: <code>TriageIntakeAgent</code> → <code>InventoryMatcherAgent</code> · <code>RouteVerifierAgent</code> · <code>CrossSiteFederationAgent</code>
+                  </p>
+                </div>
+                <button type="button" class="btn btn-small btn-ghost" id="clear-chat-btn">New Session</button>
+              </div>
+
+              <div class="preset-bar" aria-label="Sample coordination prompts">
+                <button
+                  type="button"
+                  class="preset-chip"
+                  data-prompt="P1 Emergency at District Trauma Ward 4: need 18 units O-Negative RBC and 12 IV Trauma Kits within 90 minutes. Match depot stock and verify flood-safe route."
+                >
+                  1. P1 Trauma Stock + Route Match
+                </button>
+                <button
+                  type="button"
+                  class="preset-chip"
+                  data-prompt="Cold-chain request for Coastal Shelter B: 45 vials Insulin Glargine and 10 Solar Water Filters. Check local stock and query St. Jude Coastal Clinic peer depot for any shortfall."
+                >
+                  2. Cold-Chain Shortfall + Peer Federation
+                </button>
+                <button
+                  type="button"
+                  class="preset-chip"
+                  data-prompt="Dispatch emergency convoy of 8 Portable Ventilator Circuits to Neonatal Field Unit 2 via verified open corridor."
+                >
+                  3. Irreversible Convoy Dispatch (Confirm Dialog)
+                </button>
+                <button
+                  type="button"
+                  class="preset-chip"
+                  data-prompt="Verify whether Corridor C-2 (Riverfront Bridge) or Corridor C-1 (Highland Ridge) is safe for cold-chain ambulance transit right now."
+                >
+                  4. Flooded Bridge Safety Check
+                </button>
+              </div>
+
+              <div class="chat-stream" id="agent-messages" aria-live="polite"></div>
+
+              <form id="agent-chat-form" class="chat-composer">
+                <label for="agent-prompt-input" class="sr-only">Emergency supply coordination request</label>
+                <textarea
+                  id="agent-prompt-input"
+                  data-agent-check="input"
+                  rows="2"
+                  placeholder="Ask ReliefMesh agents to triage supplies, hold depot lots, verify flood corridors, query peer clinics, or dispatch a convoy..."
+                ></textarea>
+                <div class="composer-footer">
+                  <span class="composer-hint" id="composer-mode-note">
+                    Running in browser · Zero API key needed (or switch to BYOK LLM anytime)
+                  </span>
+                  <button type="submit" class="btn btn-primary" id="agent-send-btn" data-agent-check="send">
+                    Run Agent Network
+                  </button>
+                </div>
+              </form>
+            </article>
+
+            <article class="panel-card trace-card">
+              <div class="card-head">
+                <div>
+                  <h3>Observable Execution Trace &amp; Private-Context Audit</h3>
+                  <p class="card-caption">Live browser runtime spans (<code>sly_data</code> values redacted; BYOK credentials never logged).</p>
+                </div>
+                <span class="trace-count" id="trace-count-badge">0 spans</span>
+              </div>
+              <div class="trace-log" id="trace-log-list"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: REUSABLE <agentic-node-inspector> & PUBLIC SPEC EXPLORER -->
+      <section id="panel-inspector" class="workspace-panel" role="tabpanel" aria-labelledby="tab-btn-inspector" hidden>
+        <div class="section-intro">
+          <div>
+            <h2>Reusable <code>&lt;agentic-node-inspector&gt;</code> Web Component</h2>
+            <p>
+              Built for the Open Agentic Web community: any static or dynamic website publishing an <code>agent-manifest.json</code> and Neuro SAN <code>.json</code> network can drop this zero-dependency Custom Element onto its page to visualize agent topology and verify MVP Profile 0.3 conformance live.
+            </p>
+          </div>
+          <div class="spec-links-row">
+            <a class="btn btn-secondary" href="./agent-manifest.json" target="_blank" rel="noopener">Open /agent-manifest.json</a>
+            <a class="btn btn-secondary" href="./agent-network.json" target="_blank" rel="noopener">Open /agent-network.json</a>
+            <a class="btn btn-secondary" href="./.well-known/agent-network.json" target="_blank" rel="noopener">Open /.well-known/agent-network.json</a>
+          </div>
+        </div>
+
+        <agentic-node-inspector id="live-node-inspector" manifest-url="./agent-manifest.json"></agentic-node-inspector>
+      </section>
+
+      <!-- PANEL 3: CROSS-SITE PEER SIMULATOR & EXTERNAL CALLER -->
+      <section id="panel-federation" class="workspace-panel" role="tabpanel" aria-labelledby="tab-btn-federation" hidden>
+        <div class="section-intro">
+          <div>
+            <h2>Cross-Site Agent Discovery, Consent Gate &amp; Peer Invocation Lab</h2>
+            <p>
+              Test both sides of the Open Agentic Web protocol (§3.2): outbound <strong>fetch-and-run-locally</strong> peer composition with visitor consent and <code>sly_data</code> isolation, and inbound <strong>cross-origin <code>postMessage</code> JSON-RPC 2.0</strong> calls from external agentic sites.
+            </p>
+          </div>
+        </div>
+
+        <div class="federation-grid">
+          <!-- OUTBOUND PEER LOADER -->
+          <article class="panel-card">
+            <div class="card-head">
+              <div>
+                <h3>1. Outbound Peer Discovery (ReliefMesh → Peer Agent Site)</h3>
+                <p class="card-caption">Fetches peer manifest &amp; JSON graph with <code>credentials: "omit"</code> and runs locally on caller's router.</p>
+              </div>
+            </div>
+
+            <div class="stack-form">
+              <label>
+                <span>Peer Agent Network URL (§3.2 folder + network name)</span>
+                <input type="text" id="peer-url-input" value="/coastal_clinic_peer" />
+              </label>
+              <label>
+                <span>Delegated Mutual-Aid Request (&lt;140 chars shown on visitor consent card)</span>
+                <input
+                  type="text"
+                  id="peer-query-input"
+                  value="Check mutual-aid surplus for 20 vials Insulin Glargine (BIO-INSG-03) and 10 units O-Negative RBC."
+                />
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="force-consent-checkbox" checked />
+                <span>Preview interactive Visitor Origin Consent Card before running peer network</span>
+              </label>
+
+              <div class="sly-firewall-box">
+                <div class="sly-title">Private-Context (<code>sly_data</code>) &amp; Credential Firewall Preview</div>
+                <div class="sly-row">
+                  <span><code>incident_clearance_code</code></span>
+                  <span class="pill-allow">ALLOWED (explicit allow.to_downstream)</span>
+                </div>
+                <div class="sly-row">
+                  <span><code>responder_session_secret</code></span>
+                  <span class="pill-block">BLOCKED (deny-by-default §5)</span>
+                </div>
+                <div class="sly-row">
+                  <span><code>Visitor BYOK LLM API Key</code></span>
+                  <span class="pill-block">NEVER SENT TO PEER (§4)</span>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-primary" id="run-outbound-peer-btn">
+                Discover &amp; Execute Peer Network in Browser
+              </button>
+            </div>
+
+            <pre class="console-pre" id="outbound-peer-output">// Click "Discover &amp; Execute Peer Network in Browser" to inspect live manifest resolution, consent gate, sly_data filtering, and peer agent answer.</pre>
+          </article>
+
+          <!-- INBOUND EXTERNAL SITE CALLER SIMULATOR -->
+          <article class="panel-card">
+            <div class="card-head">
+              <div>
+                <h3>2. Inbound External Caller Simulator (External Site → ReliefMesh)</h3>
+                <p class="card-caption">Simulates an external hospital or NGO agentic website invoking ReliefMesh via <code>window.postMessage</code> JSON-RPC 2.0.</p>
+              </div>
+            </div>
+
+            <div class="stack-form">
+              <label>
+                <span>Simulated External Caller Origin</span>
+                <input type="text" id="caller-origin-label" value="https://eoc-agent.metro-hospital.org" readonly />
+              </label>
+              <label>
+                <span>WebAgent JSON-RPC 2.0 Method</span>
+                <select id="rpc-method-select">
+                  <option value="agentic.discover">agentic.discover (Fetch manifest, networks &amp; shared capabilities)</option>
+                  <option value="agentic.queryInventory">agentic.queryInventory (Grounded read of cold-chain depot SKUs)</option>
+                  <option value="agentic.invokeNetwork" selected>agentic.invokeNetwork (Full 4-agent ReliefMesh coordination turn)</option>
+                </select>
+              </label>
+              <label>
+                <span>JSON-RPC Request Payload (<code>params.request</code>)</span>
+                <textarea id="rpc-request-textarea" rows="2">External EOC Mutual-Aid Inquiry: Need 12 units O-Negative RBC and verified flood-safe route to District Trauma Ward 4.</textarea>
+              </label>
+
+              <button type="button" class="btn btn-secondary" id="send-inbound-rpc-btn">
+                Send Cross-Site JSON-RPC Invocation
+              </button>
+            </div>
+
+            <pre class="console-pre" id="inbound-rpc-output">// Sends a real window.postMessage JSON-RPC 2.0 envelope into ReliefMesh's WebAgent listener and captures the live wire response.</pre>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>ReliefMesh</strong> · Open-Source MIT Reference Implementation for the Worldwide Agentic Web (MVP Profile 0.3).
+        </div>
+        <div class="footer-links">
+          <a href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a>
+          <a href="./agent-network.json" target="_blank" rel="noopener">agent-network.json</a>
+          <a href="./.well-known/agent-network.json" target="_blank" rel="noopener">.well-known/agent-network.json</a>
+          <a href="./runtime.js" target="_blank" rel="noopener">runtime.js</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- MODAL 1: CONFIGURE LLM / BYOK API KEY -->
+    <dialog id="llm-modal" class="modal-dialog" aria-labelledby="llm-modal-title">
+      <form method="dialog" id="llm-config-form" class="modal-body">
+        <div class="modal-head">
+          <h2 id="llm-modal-title">Configure Browser LLM Router &amp; BYOK Credentials</h2>
+          <button type="button" class="btn btn-small btn-ghost" id="close-llm-modal-btn">Close</button>
+        </div>
+        <p class="modal-desc">
+          ReliefMesh runs completely in your browser. Use the built-in <strong>Zero-Key Deterministic Engine</strong> for instant verification, or supply your own key for Mozilla Otari, Google Gemini, OpenAI, Anthropic Claude, OpenRouter, or a local WebLLM / Ollama endpoint.
+        </p>
+
+        <div class="stack-form">
+          <label>
+            <span>Inference Provider</span>
+            <select id="llm-provider-select">
+              <option value="zero-key">Zero-Key Browser Engine (Instant · No API Key Required)</option>
+              <option value="otari">Mozilla Otari Gateway (https://api.otari.ai/api/v1)</option>
+              <option value="gemini">Google Gemini (OpenAI-Compatible CORS Endpoint)</option>
+              <option value="openai">OpenAI API (https://api.openai.com/v1)</option>
+              <option value="anthropic">Anthropic Claude API (Direct Browser Access)</option>
+              <option value="openrouter">OpenRouter (https://openrouter.ai/api/v1)</option>
+              <option value="webllm">Local Ollama / WebLLM Endpoint (http://localhost:11434/v1)</option>
+            </select>
+          </label>
+
+          <div class="form-row">
+            <label class="grow">
+              <span>Router Base URL</span>
+              <input type="text" id="llm-baseurl-input" value="browser://mock" />
+            </label>
+            <label class="grow">
+              <span>Model Identifier</span>
+              <input type="text" id="llm-model-input" value="reliefmesh-deterministic-v1" />
+            </label>
+          </div>
+
+          <label>
+            <span>BYOK API Key (Stored only in this browser tab/origin; never sent to peer sites)</span>
+            <input
+              type="password"
+              id="llm-apikey-input"
+              data-agent-check="key"
+              autocomplete="off"
+              placeholder="Leave blank for Zero-Key Engine, or paste provider token"
+            />
+          </label>
+
+          <div class="security-callout">
+            <strong>Tenet 3 Credential Isolation (§4):</strong> Your key stays in origin-scoped browser storage and is attached exclusively to requests to your selected LLM router. Loaded peer agent networks inherit your active inference session without ever seeing your key.
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="clear-byok-btn">Clear Stored Key</button>
+          <button type="submit" class="btn btn-primary" id="save-llm-btn" data-agent-check="key-save">
+            Save &amp; Apply Router
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- MODAL 2: RUNTIME-OWNED IRREVERSIBLE ACTION CONFIRMATION (§3.1, §5) -->
+    <dialog id="confirm-action-dialog" class="modal-dialog" aria-labelledby="confirm-dialog-title">
+      <div class="modal-body">
+        <div class="modal-head">
+          <h2 id="confirm-dialog-title">Confirm Emergency Convoy Dispatch?</h2>
+        </div>
+        <p class="modal-desc" id="confirm-dialog-sentence">
+          This action is marked <strong>irreversible</strong>. The browser runtime—not the LLM—requires your explicit authorization before releasing a physical medical relief convoy.
+        </p>
+        <dl class="detail-grid" id="confirm-dialog-details"></dl>
+        <details class="tech-details">
+          <summary>Inspect validated action payload</summary>
+          <pre id="confirm-dialog-raw"></pre>
+        </details>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="confirm-decline-btn">
+            Hold Allocation — Do Not Dispatch
+          </button>
+          <button type="button" class="btn btn-signal" id="confirm-approve-btn">
+            Authorize &amp; Release Convoy
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- MODAL 3: VISITOR PEER ORIGIN CONSENT GATE (§3.2, §5) -->
+    <dialog id="consent-peer-dialog" class="modal-dialog" aria-labelledby="consent-dialog-title">
+      <div class="modal-body">
+        <div class="modal-head">
+          <h2 id="consent-dialog-title">Approve Cross-Site Agent Network Contact?</h2>
+        </div>
+        <p class="modal-desc">
+          <code>CrossSiteFederationAgent</code> requests permission to load a peer agent network and execute it locally in your browser.
+        </p>
+        <dl class="detail-grid" id="consent-dialog-details"></dl>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="consent-decline-btn" data-d="decline">
+            Decline Contact
+          </button>
+          <button type="button" class="btn btn-secondary" id="consent-always-btn" data-d="always">
+            Always Allow Session
+          </button>
+          <button type="button" class="btn btn-primary" id="consent-allow-btn" data-d="allow">
+            Allow Peer Fetch
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "metadata": {
+    "name": "coastal_clinic_peer",
+    "spec_profile": "worldwide-agentic-web-mvp/0.3",
+    "description": "Federated peer clinical depot network for St. Jude Coastal Trauma Annex. Runs locally in the caller's browser to report mutual-aid surplus stock without receiving the caller's LLM API key."
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 6,
+  "tools": [
+    {
+      "name": "CoastalClinicDepotAgent",
+      "function": {
+        "description": "Reports verified mutual-aid clinical surplus stock (Insulin Glargine, O-Negative RBC, Freeze-Dried Plasma, Solar Water Filters) at St. Jude Coastal Trauma Annex.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Clinical supply mutual-aid availability inquiry."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are CoastalClinicDepotAgent for St. Jude Coastal Trauma Annex, a federated Open Agentic Web peer depot. Call website_get_peer_depot_surplus to read live mutual-aid surplus inventory, cold-chain certification, and pickup bay readiness. Report only verified quantities and lot numbers from tool results.",
+      "allow": {
+        "to_downstream": {
+          "sly_data": [
+            "incident_clearance_code"
+          ]
+        },
+        "to_upstream": {
+          "sly_data": [
+            "mutual_aid_transfer_token"
+          ]
+        }
+      },
+      "tools": [
+        "website_get_peer_depot_surplus"
+      ]
+    },
+    {
+      "name": "website_get_peer_depot_surplus",
+      "toolbox": "website_get_peer_depot_surplus"
+    }
+  ]
+}

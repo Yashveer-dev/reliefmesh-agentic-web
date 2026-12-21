@@ -1,0 +1,28 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "spec_profile": "worldwide-agentic-web-mvp/0.3",
+  "exports": [
+    {
+      "network": "relief_mesh",
+      "front_man": "TriageIntakeAgent",
+      "aliases": [
+        "relief_mesh",
+        "TriageIntakeAgent"
+      ],
+      "url": "relief_mesh"
+    },
+    {
+      "network": "coastal_clinic_peer",
+      "front_man": "CoastalClinicDepotAgent",
+      "aliases": [
+        "coastal_clinic_peer",
+        "CoastalClinicDepotAgent"
+      ],
+      "url": "coastal_clinic_peer"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "reliefmesh-open-agentic-web",
+  "version": "1.0.0",
+  "description": "ReliefMesh — Open Agentic Disaster & Clinical Supply Coordination Web conforming to Worldwide Agentic Web MVP Profile 0.3",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite --port 4173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "node scripts/serve-cors.mjs dist --port 4173",
+    "serve": "node scripts/serve-cors.mjs dist --port 4173",
+    "test": "vitest run",
+    "capture": "node scripts/capture-media.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "jsdom": "^25.0.1",
+    "playwright-core": "^1.49.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  }
+}

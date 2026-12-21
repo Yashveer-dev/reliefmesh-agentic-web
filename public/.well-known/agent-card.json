@@ -1,0 +1,33 @@
+{
+  "name": "ReliefMesh Humanitarian & Clinical Supply Network",
+  "description": "Open Agentic Web (MVP Profile 0.3) 4-agent disaster and clinical supply coordination network executing directly in the browser with pluggable BYOK inference and cross-site federation.",
+  "url": "./agent-manifest.json",
+  "version": "1.0.0",
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false,
+    "stateTransitionHistory": true
+  },
+  "skills": [
+    {
+      "id": "triage-intake",
+      "name": "TriageIntakeAgent",
+      "description": "Emergency clinical supply triage and multi-agent dispatch orchestration."
+    },
+    {
+      "id": "inventory-matcher",
+      "name": "InventoryMatcherAgent",
+      "description": "Depot clinical SKU, cold-chain shelf-life, and stock-hold matching."
+    },
+    {
+      "id": "route-verifier",
+      "name": "RouteVerifierAgent",
+      "description": "Flood-gauge, bridge integrity, and cold-chain thermal corridor verification."
+    },
+    {
+      "id": "cross-site-federation",
+      "name": "CrossSiteFederationAgent",
+      "description": "Browser-executed peer clinical depot discovery and mutual-aid coordination."
+    }
+  ]
+}

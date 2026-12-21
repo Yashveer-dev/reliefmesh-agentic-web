@@ -1,0 +1,26 @@
+{
+  "cleanUrls": false,
+  "headers": [
+    {
+      "source": "/(agent-manifest\\.json|agent-network\\.json|relief_mesh\\.network\\.json|coastal_clinic_peer\\.network\\.json|links\\.json|runtime\\.js|site-actions\\.js|agentic-node-inspector\\.js)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET, HEAD, OPTIONS" },
+        { "key": "Cache-Control", "value": "public, max-age=60" }
+      ]
+    },
+    {
+      "source": "/\\.well-known/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET, HEAD, OPTIONS" }
+      ]
+    },
+    {
+      "source": "/bridge/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    }
+  ]
+}

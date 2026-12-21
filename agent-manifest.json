@@ -1,0 +1,113 @@
+{
+  "brand": "ReliefMesh Humanitarian & Clinical Supply Network",
+  "spec_profile": "worldwide-agentic-web-mvp/0.3",
+  "networks": [
+    {
+      "name": "relief_mesh",
+      "front_man": "TriageIntakeAgent",
+      "hocon": "./agent-network.json",
+      "description": "Coordinate disaster & clinical medical supply triage, match live regional depot inventory, verify flood and cold-chain transit corridors, federate across peer hospital depots, and dispatch relief convoys with human-in-the-loop confirmation.",
+      "tags": [
+        "humanitarian-logistics",
+        "clinical-supply-chain",
+        "disaster-response",
+        "multi-agent-coordination",
+        "open-agentic-web"
+      ],
+      "sample_queries": [
+        "P1 Emergency at District Trauma Ward 4: need 18 units O-Negative RBC and 12 IV Trauma Kits within 90 minutes. Match depot stock and verify flood-safe route.",
+        "Cold-chain request for Coastal Shelter B: 45 vials Insulin Glargine and 10 Solar Water Filters. Check local stock and query St. Jude Coastal Clinic peer depot for any shortfall.",
+        "Verify whether Corridor C-2 (Riverfront Bridge) or Corridor C-1 (Highland Ridge) is safe for cold-chain ambulance transit right now.",
+        "Stage an allocation hold of 8 Portable Ventilator Circuits for Neonatal Field Unit 2 and prepare convoy dispatch."
+      ]
+    },
+    {
+      "name": "coastal_clinic_peer",
+      "front_man": "CoastalClinicDepotAgent",
+      "hocon": "./coastal_clinic_peer.network.json",
+      "description": "Federated peer clinical depot network for St. Jude Coastal Trauma Annex publishing real-time mutual-aid surplus stock (plasma, cold-chain insulin, water purification, surgical packs).",
+      "tags": [
+        "peer-clinical-depot",
+        "mutual-aid",
+        "open-agentic-web"
+      ],
+      "sample_queries": [
+        "Check mutual-aid surplus availability for Insulin Glargine vials and O-Negative packed red blood cells at St. Jude Coastal Trauma Annex."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "browser://mock",
+    "mock": true,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://worldwideagenticweb.org",
+    "https://nandaindex.org"
+  ],
+  "peer_policy": {
+    "mode": "open",
+    "deny_origins": [],
+    "note": "Permits HTTPS Open Agentic Web peer clinical networks after explicit visitor approval on the runtime consent card. BYOK credentials never leave the selected LLM router."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "relief_mesh",
+    "front_man": "TriageIntakeAgent",
+    "available": false,
+    "reason": "Static browser-executed Open Agentic Web bundle; all multi-agent execution runs directly in the visitor's browser."
+  },
+  "theme": {
+    "primary": "#0f5c4d",
+    "signal": "#c8371d"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "relief_mesh",
+        "front_man": "TriageIntakeAgent",
+        "aliases": [
+          "relief_mesh",
+          "TriageIntakeAgent"
+        ],
+        "url": "relief_mesh"
+      },
+      {
+        "network": "coastal_clinic_peer",
+        "front_man": "CoastalClinicDepotAgent",
+        "aliases": [
+          "coastal_clinic_peer",
+          "CoastalClinicDepotAgent"
+        ],
+        "url": "coastal_clinic_peer"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": true,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_relief_state",
+      "query_depot_inventory",
+      "verify_corridor_route",
+      "reserve_stock_hold",
+      "stage_allocation_plan",
+      "dispatch_relief_convoy",
+      "get_peer_depot_surplus"
+    ]
+  }
+}
